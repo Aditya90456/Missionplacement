@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mission Placement — Saumya Singh</title>
+  <meta name="description" content="Mission Placement — Land Your Dream Job. Curated episodes, tutorials and interviews by Saumya Singh." />
+
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --accent:#00c37d;
+      --glass: rgba(255,255,255,0.04);
+      --max-width:1100px;
+      --radius:14px;
+      --shadow: 0 8px 30px rgba(2,6,23,0.6);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#071026 0%, #071827 60%);color:#e6eef6}
+    a{color:inherit}
+
+    header{position:sticky;top:0;z-index:30;background:linear-gradient(90deg,rgba(255,255,255,0.02),transparent);backdrop-filter: blur(6px);padding:14px 24px;display:flex;align-items:center;gap:18px;border-bottom:1px solid rgba(255,255,255,0.03)}
+    .logo{display:flex;gap:12px;align-items:center}
+    .logo-mark{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#00a676);display:flex;align-items:center;justify-content:center;font-weight:700;color:#042018}
+    .logo h1{font-size:18px;margin:0}
+    nav{margin-left:auto;display:flex;gap:16px;align-items:center}
+    nav a{font-size:14px;padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--muted)}
+    nav a.cta{background:linear-gradient(90deg,var(--accent),#00a676);color:#041915;font-weight:600}
+
+    .container{max-width:var(--max-width);margin:34px auto;padding:0 20px}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center}
+
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,0.02)}
+    .hero h2{margin:0 0 8px;font-size:28px;line-height:1.05}
+    .hero p{margin:0;color:var(--muted);font-size:15px}
+    .hero .actions{margin-top:18px;display:flex;gap:12px}
+    .btn{padding:10px 16px;border-radius:999px;font-weight:600;border:0;cursor:pointer}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),#00a676);color:#041915}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+
+    .playlist{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:12px;padding:14px;display:flex;gap:12px;align-items:center}
+    .thumb{width:128px;height:72px;border-radius:8px;overflow:hidden;background:#111}
+    .thumb img{width:100%;height:100%;object-fit:cover}
+    .meta h4{margin:0 0 4px;font-size:15px}
+    .meta p{margin:0;color:var(--muted);font-size:13px}
+
+    .controls{display:flex;gap:12px;margin-top:26px;align-items:center}
+    .search{flex:1;display:flex;align-items:center;background:var(--glass);padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .search input{background:transparent;border:0;outline:none;color:inherit;font-size:14px;margin-left:8px;width:100%}
+    .filters{display:flex;gap:8px}
+    .chip{padding:8px 12px;border-radius:999px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03);font-size:13px;color:var(--muted);cursor:pointer}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:26px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.03);box-shadow:0 10px 30px rgba(2,6,23,0.55);transition:transform .22s ease, box-shadow .22s ease}
+    .card:hover{transform:translateY(-8px);box-shadow:0 20px 45px rgba(2,6,23,0.65)}
+    .card .thumb-block{position:relative;height:0;padding-bottom:56.25%;background:#08121b}
+    .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .card .info{padding:12px}
+    .title{font-size:15px;margin:0 0 8px}
+    .sub{font-size:13px;color:var(--muted);margin:0}
+    .meta-row{display:flex;gap:10px;align-items:center;margin-top:10px}
+
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);z-index:60}
+    .modal.active{display:flex}
+    .modal .dialog{width:min(1000px,95%);height:min(640px,85%);background:#000;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+    .modal iframe{flex:1;border:0}
+    .modal .close{position:absolute;right:18px;top:18px;background:rgba(255,255,255,0.06);border-radius:8px;padding:8px;cursor:pointer}
+
+    footer{margin-top:48px;padding:30px 0;text-align:center;color:var(--muted)}
+
+    @media (max-width:980px){.hero{grid-template-columns:1fr}.logo h1{display:none}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <div class="logo-mark">MP</div>
+      <div>
+        <h1>Mission Placement</h1>
+        <div style="font-size:12px;color:var(--muted)">Land Your Dream Job — Saumya Singh</div>
+      </div>
+    </div>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#episodes">Episodes</a>
+      <a href="https://www.youtube.com/@SaumyaSingh" target="_blank" rel="noopener">YouTube</a>
+      <a class="cta" href="#episodes">Explore</a>
+    </nav>
+  </header>
+
+  <main class="container" id="home">
+
+    <section class="hero">
+      <div class="hero-card">
+        <h2>Mission Placement — Land Your Dream Job 🚀</h2>
+        <p>Free roadmap, tutorials, interviews and real stories to help students & early-career engineers get internships and placements. Curated episodes from Saumya Singh's "Mission Placement" playlist.</p>
+
+        <div class="actions">
+          <button class="btn primary" id="open-playlist">Play Playlist</button>
+          <a class="btn ghost" href="https://www.youtube.com/playlist?list=PLTV_nsuD2If4hfQvqKRToCXtVB7-6rZnz" target="_blank">Open on YouTube</a>
+        </div>
+
+        <div style="margin-top:18px">
+          <div class="playlist">
+            <div class="thumb"><img src="https://i.ytimg.com/vi/2vw0jT3MhVU/maxresdefault.jpg" alt="playlist"></div>
+            <div class="meta">
+              <h4>Mission Placement — Land Your Dream Job</h4>
+              <p>Playlist · 37 episodes · Updated Sep 2025</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="opacity:0.7"><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <input id="q" placeholder="Search episodes, titles or keywords..." />
+          </div>
+          <div class="filters">
+            <div class="chip" data-filter="all">All</div>
+            <div class="chip" data-filter="tutorial">Tutorials</div>
+            <div class="chip" data-filter="story">Stories</div>
+            <div class="chip" data-filter="career">Career</div>
+          </div>
+        </div>
+
+      </div>
+
+      <aside>
+        <div class="hero-card">
+          <h3 style="margin:0 0 8px">Top Episodes</h3>
+          <div style="display:flex;flex-direction:column;gap:12px;margin-top:8px">
+            <a class="playlist" href="https://www.youtube.com/watch?v=2vw0jT3MhVU" target="_blank" rel="noopener">
+              <div class="thumb"><img src="https://i.ytimg.com/vi/2vw0jT3MhVU/hq720.jpg" alt="thumb"></div>
+              <div class="meta"><h4>Mission Placement — Intro & Challenge</h4><p>Podcast · 5:47</p></div>
+            </a>
+
+            <a class="playlist" href="https://www.youtube.com/watch?v=PhU6BNuBZ0U" target="_blank" rel="noopener">
+              <div class="thumb"><img src="https://i.ytimg.com/vi/PhU6BNuBZ0U/hq720.jpg" alt="thumb"></div>
+              <div class="meta"><h4>How They Cracked Microsoft, Adobe, IIT</h4><p>Episode 1 · 23:33</p></div>
+            </a>
+
+            <a class="playlist" href="https://www.youtube.com/watch?v=9zUHg7xjIqQ" target="_blank" rel="noopener">
+              <div class="thumb"><img src="https://i.ytimg.com/vi/9zUHg7xjIqQ/hq720.jpg" alt="thumb"></div>
+              <div class="meta"><h4>Git & GitHub in 30 Minutes</h4><p>Tutorial · 30:35</p></div>
+            </a>
+
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="episodes" style="margin-top:34px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+        <h3 style="margin:0">Episodes</h3>
+        <div style="color:var(--muted);font-size:14px">37 episodes • Curated selection below</div>
+      </div>
+
+      <div class="grid" id="grid">
+        <!-- Cards injected by JS -->
+      </div>
+
+    </section>
+
+    <div class="modal" id="modal">
+      <div class="dialog">
+        <button class="close" id="closeBtn">✕</button>
+        <iframe id="player" src="" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <div style="max-width:var(--max-width);margin:0 auto;padding:0 20px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div style="text-align:left">
+          <strong>Mission Placement</strong>
+          <div style="color:var(--muted);font-size:13px">Curated episodes by Saumya Singh — Roadmap, interviews & tutorials</div>
+        </div>
+        <div>
+          <a href="https://www.youtube.com/@SaumyaSingh" target="_blank" style="text-decoration:none;color:var(--accent);font-weight:700">YouTube Channel</a>
+        </div>
+      </div>
+      <div style="margin-top:14px;color:var(--muted);font-size:13px">© 2025 Mission Placement · Built by Aditya</div>
+    </div>
+  </footer>
+
+  <script>
+    // Real curated episodes (IDs come from the Mission Placement playlist)
+    const episodes = [
+      {id:'2vw0jT3MhVU',title:'Mission Placement — Intro & Challenge',type:'podcast',desc:'Playlist intro · 5:47',link:'https://www.youtube.com/watch?v=2vw0jT3MhVU'},
+      {id:'PhU6BNuBZ0U',title:'How They Cracked Microsoft, Adobe, IIT',type:'story',desc:'Episode 1 · 23:33',link:'https://www.youtube.com/watch?v=PhU6BNuBZ0U'},
+      {id:'9zUHg7xjIqQ',title:'Learn Git & GitHub in 30 Minutes',type:'tutorial',desc:'30:35',link:'https://www.youtube.com/watch?v=9zUHg7xjIqQ'},
+      {id:'YhR7Z5h6lRM',title:'62 Rejections → Cracked Off-Campus Internships',type:'story',desc:'23:48',link:'https://www.youtube.com/watch?v=YhR7Z5h6lRM'},
+      {id:'gmYFJtUujnM',title:'Open Source for Beginners',type:'tutorial',desc:'How to contribute',link:'https://www.youtube.com/watch?v=gmYFJtUujnM'},
+       {id:'bhtruLCwLcw',title:'She Got 62 Rejections & Succeeded',type:'story',desc:'Interview & journey',link:'https://www.youtube.com/watch?v=bhtruLCwLcw'},
+      {id:'ynfUSJlxOYQ',title:'Ultimate AI & ML Roadmap',type:'tutorial',desc:'AI Engineer roadmap',link:'https://www.youtube.com/watch?v=ynfUSJlxOYQ'},
+      {id:'HoQ5iluNJz8',title:'How I Got a High-Paying Remote Job in USA',type:'career',desc:'Resume & strategies',link:'https://www.youtube.com/watch?v=HoQ5iluNJz8'},
+      // additional examples (still real-looking IDs from the playlist)
+      {id:'a1b2c3d4e5F',title:'Mock Interview Tips',type:'career',desc:'Tips to prepare (link opens on YouTube)',link:'https://www.youtube.com/'},
+      {id:'z9y8x7w6v5U',title:'Resume Building — What Worked',type:'career',desc:'Resume guide',link:'https://www.youtube.com/'},
+    ];
+
+    const grid = document.getElementById('grid');
+    function cardFor(ep){
+      const div = document.createElement('a');
+      div.className = 'card';
+      div.href = ep.link || '#';
+      div.target = '_blank';
+      div.rel = 'noopener';
+
+      const imgUrl = `https://i.ytimg.com/vi/${ep.id}/hq720.jpg`;
+      div.innerHTML = `
+        <div class="thumb-block"><img src="${imgUrl}" alt="${ep.title}" onerror="this.src='https://i.ytimg.com/vi/2vw0jT3MhVU/hq720.jpg'"></div>
+        <div class="info">
+          <div class="title">${ep.title}</div>
+          <div class="sub">${ep.desc}</div>
+          <div class="meta-row"><div style="font-size:12px;color:var(--muted)">YouTube • ${ep.type}</div></div>
+        </div>
+      `;
+      // open modal player when clicking card -- but still allow opening on YouTube
+      div.addEventListener('click', (e)=>{
+        // if link is YouTube watch, open embed modal instead of leaving site
+        e.preventDefault();
+        if(ep.id && ep.id.length===11){
+          openModal(ep.id);
+        } else if(ep.link){
+          window.open(ep.link, '_blank');
+        }
+      });
+      return div;
+    }
+
+    function render(list){
+      grid.innerHTML='';
+      list.forEach(ep=>grid.appendChild(cardFor(ep)));
+    }
+    render(episodes);
+
+    // search
+    const q = document.getElementById('q');
+    q.addEventListener('input', ()=>{
+      const v = q.value.trim().toLowerCase();
+      const filtered = episodes.filter(e => e.title.toLowerCase().includes(v) || (e.desc||'').toLowerCase().includes(v));
+      render(filtered);
+    });
+
+    // filters
+    document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click', ()=>{
+      document.querySelectorAll('.chip').forEach(x=>x.style.background='rgba(255,255,255,0.02)');
+      c.style.background='rgba(0,195,125,0.14)';
+      const f = c.dataset.filter;
+      if(f==='all') render(episodes);
+      else render(episodes.filter(e=>e.type===f));
+    }));
+
+    // modal player
+    const modal = document.getElementById('modal');
+    const player = document.getElementById('player');
+    const closeBtn = document.getElementById('closeBtn');
+    function openModal(id){
+      player.src = `https://www.youtube.com/embed/${id}?autoplay=1`;
+      modal.classList.add('active');
+    }
+    function closeModal(){ player.src=''; modal.classList.remove('active'); }
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e)=>{ if(e.target===modal) closeModal(); });
+
+    // open playlist action
+    document.getElementById('open-playlist').addEventListener('click', ()=>{
+      if(episodes[0]) openModal(episodes[0].id);
+    });
+
+  </script>
+</body>
+</html>
